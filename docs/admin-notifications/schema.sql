@@ -3,7 +3,7 @@
 CREATE TABLE IF NOT EXISTS public.admin_notifications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   category text NOT NULL CHECK (category IN ('membership','education','rsvp','order')),
-  source_id uuid NOT NULL,
+  source_id text NOT NULL,
   title text NOT NULL,
   destination text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now(),
